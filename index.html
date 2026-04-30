@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN DECAY | Indie Music & Street Art Festival</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-safe-mode="false">
+    <!-- ==================== SAFE MODE TOGGLE (Always on top) ==================== -->
+    <div class="safe-mode-toggle">
+        <button id="safeModeBtn" aria-label="Toggle Safe Mode">
+            <span class="toggle-text">BORED MODE</span>
+            <span class="toggle-switch"></span>
+        </button>
+    </div>
+
+    <!-- ==================== SPRAY CAN CURSOR CANVAS ==================== -->
+    <canvas id="sprayCanvas"></canvas>
+    <div class="custom-cursor" id="sprayCursor">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="canGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FF00FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#39FF14;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <rect x="35" y="20" width="30" height="60" fill="url(#canGrad)" stroke="#000" stroke-width="3"/>
+            <rect x="40" y="10" width="20" height="15" fill="#FF00FF" stroke="#000" stroke-width="3"/>
+            <circle cx="50" cy="5" r="8" fill="#39FF14" stroke="#000" stroke-width="3"/>
+        </svg>
+    </div>
+
+    <!-- ==================== SECTION 1: HEADER & HERO ==================== -->
+    <header class="hero-section">
+        <!-- Top Bar Marquee -->
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>⚠️ URBAN DECAY FESTIVAL ⚠️ AUG 24-26 ⚠️ TICKETS SELLING FAST ⚠️ LOS ANGELES UNDERGROUND ⚠️ THREE DAYS OF CHAOS ⚠️ </span>
+                <span>⚠️ URBAN DECAY FESTIVAL ⚠️ AUG 24-26 ⚠️ TICKETS SELLING FAST ⚠️ LOS ANGELES UNDERGROUND ⚠️ THREE DAYS OF CHAOS ⚠️ </span>
+            </div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line line-1">URBAN</span>
+                <span class="title-line line-2">DECAY</span>
+                <span class="title-line line-3">2024</span>
+            </h1>
+            
+            <!-- Floating Elements -->
+            <div class="floating-element guitar-float">
+                <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 350 L60 100 Q60 50 100 50 Q140 50 140 100 L140 350" 
+                          fill="none" stroke="#FF00FF" stroke-width="8"/>
+                    <ellipse cx="100" cy="350" rx="40" ry="30" fill="#39FF14" stroke="#000" stroke-width="4"/>
+                    <circle cx="100" cy="150" r="15" fill="#FF00FF"/>
+                    <line x1="100" y1="100" x2="100" y2="320" stroke="#fff" stroke-width="2"/>
+                </svg>
+            </div>
+            
+            <div class="floating-element spray-float">
+                <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="35" y="50" width="30" height="80" fill="#39FF14" stroke="#FF00FF" stroke-width="4"/>
+                    <rect x="40" y="25" width="20" height="30" fill="#FF00FF" stroke="#000" stroke-width="3"/>
+                    <circle cx="50" cy="15" r="10" fill="#fff"/>
+                    <path d="M50 15 L50 5" stroke="#39FF14" stroke-width="4"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span>SCROLL TO ENTER THE VOID</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION 2: THE LINEUP ==================== -->
+    <section class="lineup-section" id="lineup">
+        <h2 class="section-title">THE LINEUP</h2>
+        <p class="section-subtitle">BANDS THAT DON'T GIVE A FUCK</p>
+        
+        <div class="lineup-grid">
+            <!-- Headliner 1 - THE VOID -->
+            <div class="artist-card headliner" data-artist="THE VOID">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-1"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(-3deg);">
+                        <div class="placeholder-face" style="--face-color: #FF00FF;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">THE VOID</h3>
+                <p class="artist-genre">POST-PUNK / NOISE</p>
+            </div>
+
+            <!-- Headliner 2 - ACID RAIN -->
+            <div class="artist-card headliner" data-artist="ACID RAIN">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-2"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(5deg);">
+                        <div class="placeholder-face" style="--face-color: #39FF14;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">ACID RAIN</h3>
+                <p class="artist-genre">ELECTRONIC / INDUSTRIAL</p>
+            </div>
+
+            <!-- Headliner 3 - SUBWAY RATS -->
+            <div class="artist-card" data-artist="SUBWAY RATS">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-3"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(-2deg);">
+                        <div class="placeholder-face" style="--face-color: #FF00FF;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">SUBWAY RATS</h3>
+                <p class="artist-genre">HARDCORE PUNK</p>
+            </div>
+
+            <!-- Headliner 4 - NEON TEARS -->
+            <div class="artist-card" data-artist="NEON TEARS">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-4"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(4deg);">
+                        <div class="placeholder-face" style="--face-color: #39FF14;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">NEON TEARS</h3>
+                <p class="artist-genre">DARKWAVE / SYNTH</p>
+            </div>
+
+            <!-- Supporting Acts -->
+            <div class="artist-card supporting" data-artist="CONCRETE ANGELS">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-5"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(-6deg);">
+                        <div class="placeholder-face" style="--face-color: #FF00FF;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">CONCRETE<br>ANGELS</h3>
+            </div>
+
+            <div class="artist-card supporting" data-artist="GRAFFITI GHOSTS">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-6"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(3deg);">
+                        <div class="placeholder-face" style="--face-color: #39FF14;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">GRAFFITI<br>GHOSTS</h3>
+            </div>
+
+            <div class="artist-card supporting" data-artist="BASEMENT CULT">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-7"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(-4deg);">
+                        <div class="placeholder-face" style="--face-color: #FF00FF;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">BASEMENT<br>CULT</h3>
+            </div>
+
+            <div class="artist-card supporting" data-artist="PLASTIC SAINTS">
+                <div class="artist-image-wrapper">
+                    <div class="masking-tape tape-8"></div>
+                    <div class="artist-image newspaper-clip" style="transform: rotate(7deg);">
+                        <div class="placeholder-face" style="--face-color: #39FF14;"></div>
+                    </div>
+                </div>
+                <h3 class="artist-name">PLASTIC<br>SAINTS</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: TICKETS ==================== -->
+    <section class="tickets-section" id="tickets">
+        <h2 class="section-title">CHOOSE YOUR POISON</h2>
+        
+        <div class="tickets-container">
+            <!-- General Admission -->
+            <div class="ticket-column general-admission">
+                <div class="ticket-content">
+                    <h3 class="ticket-type">SURVIVAL PASS</h3>
+                    <div class="ticket-price">$99</div>
+                    <ul class="ticket-perks">
+                        <li>✓ 3-DAY FESTIVAL ACCESS</li>
+                        <li>✓ MAIN STAGE VIEWING</li>
+                        <li>✓ STREET ART ZONE</li>
+                        <li>✗ NO BACKSTAGE ACCESS</li>
+                        <li>✗ NO FREE DRINKS</li>
+                    </ul>
+                    <button class="ticket-btn glitch-btn" data-text="BUY SURVIVAL PASS">
+                        <span class="btn-text">BUY SURVIVAL PASS</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIP -->
+            <div class="ticket-column vip">
+                <div class="ticket-content">
+                    <h3 class="ticket-type">KING OF THE STREETS</h3>
+                    <div class="ticket-price">$250</div>
+                    <ul class="ticket-perks">
+                        <li>✓ ALL GENERAL ACCESS</li>
+                        <li>✓ VIP VIEWING PLATFORM</li>
+                        <li>✓ BACKSTAGE TOURS</li>
+                        <li>✓ UNLIMITED DRINKS</li>
+                        <li>✓ EXCLUSIVE MERCH PACK</li>
+                    </ul>
+                    <button class="ticket-btn glitch-btn" data-text="BUY VIP PASS">
+                        <span class="btn-text">BUY VIP PASS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Mobile CTA -->
+        <div class="sticky-cta">
+            <a href="#tickets">
+                <span>GET TICKETS NOW</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: INTERACTIVE MAP ==================== -->
+    <section class="map-section" id="map">
+        <h2 class="section-title">TERRITORY MAP</h2>
+        <p class="section-subtitle">WHERE THE CHAOS HAPPENS</p>
+        
+        <div class="map-container">
+            <svg class="city-map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Streets -->
+                <path class="street-path" d="M0 100 L800 100 L800 150 L0 150 Z" fill="#1a1a1a"/>
+                <path class="street-path" d="M0 300 L800 300 L800 350 L0 350 Z" fill="#1a1a1a"/>
+                <path class="street-path" d="M200 0 L200 600 L250 600 L250 0 Z" fill="#1a1a1a"/>
+                <path class="street-path" d="M550 0 L550 600 L600 600 L600 0 Z" fill="#1a1a1a"/>
+                
+                <!-- Main Stage (Interactive) -->
+                <g class="map-zone" data-zone="main-stage" data-info="MAIN STAGE | Capacity: 5000 | Headliners perform here">
+                    <path class="zone-path" d="M300 200 L500 200 L500 280 L300 280 Z" 
+                          fill="#FF00FF" stroke="#000" stroke-width="4"/>
+                    <text x="400" y="245" text-anchor="middle" fill="#000" font-size="16" font-weight="bold">MAIN STAGE</text>
+                </g>
+                
+                <!-- Alleyway Art (Interactive) -->
+                <g class="map-zone" data-zone="alleyway-art" data-info="ALLEYWAY ART | Live graffiti | Local artists | Photo ops">
+                    <path class="zone-path" d="M100 350 L180 350 L180 450 L100 450 Z" 
+                          fill="#39FF14" stroke="#000" stroke-width="4" transform="rotate(-10 140 400)"/>
+                    <text x="140" y="395" text-anchor="middle" fill="#000" font-size="12" font-weight="bold" transform="rotate(-10 140 395)">ALLEY ART</text>
+                </g>
+                
+                <!-- Food Trucks (Interactive) -->
+                <g class="map-zone" data-zone="food-trucks" data-info="FOOD TRUCKS | Vegan options | Cheap beer | Open 12PM-2AM">
+                    <rect class="zone-path" x="620" y="350" width="120" height="80" 
+                          fill="#FF00FF" stroke="#000" stroke-width="4" rx="0"/>
+                    <text x="680" y="395" text-anchor="middle" fill="#000" font-size="12" font-weight="bold">FOOD</text>
+                </g>
+                
+                <!-- VIP Zone (Interactive) -->
+                <g class="map-zone" data-zone="vip-zone" data-info="VIP ZONE | Premium bar | Air conditioning | Artist meet & greets">
+                    <path class="zone-path" d="M350 450 L450 450 L450 520 L350 520 Z" 
+                          fill="#39FF14" stroke="#000" stroke-width="4"/>
+                    <text x="400" y="495" text-anchor="middle" fill="#000" font-size="14" font-weight="bold">VIP</text>
+                </g>
+                
+                <!-- Merch Booth (Interactive) -->
+                <g class="map-zone" data-zone="merch" data-info="MERCH BOOTH | Exclusive festival gear | Cashless payments only">
+                    <circle class="zone-path" cx="150" cy="200" r="40" 
+                            fill="#39FF14" stroke="#000" stroke-width="4"/>
+                    <text x="150" y="205" text-anchor="middle" fill="#000" font-size="10" font-weight="bold">MERCH</text>
+                </g>
+                
+                <!-- First Aid (Interactive) -->
+                <g class="map-zone" data-zone="first-aid" data-info="FIRST AID | Medical support | Hydration station | Stay safe out there">
+                    <rect class="zone-path" x="650" y="150" width="60" height="60" 
+                            fill="#fff" stroke="#FF00FF" stroke-width="4"/>
+                    <text x="680" y="185" text-anchor="middle" fill="#000" font-size="10" font-weight="bold">AID</text>
+                </g>
+                
+                <!-- Decorative Elements -->
+                <circle cx="50" cy="50" r="20" fill="none" stroke="#39FF14" stroke-width="2"/>
+                <circle cx="750" cy="550" r="30" fill="none" stroke="#FF00FF" stroke-width="2"/>
+                <line x1="0" y1="500" x2="100" y2="500" stroke="#FF00FF" stroke-width="3"/>
+                <line x1="700" y1="50" x2="800" y2="50" stroke="#39FF14" stroke-width="3"/>
+            </svg>
+            
+            <!-- Map Tooltip -->
+            <div class="map-tooltip" id="mapTooltip"></div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 5: VOLUNTEER FORM ==================== -->
+    <section class="volunteer-section" id="volunteer">
+        <h2 class="section-title">WE NEED GRUNTS</h2>
+        <p class="section-subtitle">VOLUNTEER FOR FREE TICKETS</p>
+        
+        <form class="volunteer-form" id="volunteerForm">
+            <div class="form-group">
+                <label for="name">GOVERNMENT NAME</label>
+                <input type="text" id="name" name="name" placeholder="ENTER YOUR GOVERNMENT NAME" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">DIGITAL ADDRESS</label>
+                <input type="email" id="email" name="email" placeholder="YOUR@EMAIL.COM" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">PHONE NUMBER</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1-XXX-XXX-XXXX">
+            </div>
+            
+            <div class="form-group">
+                <label for="skills">WHY YOU DON'T SUCK</label>
+                <textarea id="skills" name="skills" placeholder="TELL US WHY YOU'RE USEFUL (OR FAKE IT)" rows="4" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="availability">AVAILABILITY</label>
+                <select id="availability" name="availability" required>
+                    <option value="" disabled selected>PICK YOUR POISON</option>
+                    <option value="friday">FRIDAY ONLY</option>
+                    <option value="saturday">SATURDAY ONLY</option>
+                    <option value="sunday">SUNDAY ONLY</option>
+                    <option value="all">ALL THREE DAYS (HERO STATUS)</option>
+                </select>
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                    <input type="checkbox" name="terms" required>
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">I ACCEPT THAT CHAOS IS INEVITABLE</span>
+                </label>
+            </div>
+            
+            <button type="submit" class="submit-btn glitch-btn" data-text="SEND IT TO THE VOID">
+                <span class="btn-text">SEND IT TO THE VOID</span>
+            </button>
+        </form>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>URBAN DECAY</h3>
+                <p>AUG 24-26, 2024</p>
+                <p>LOS ANGELES UNDERGROUND</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#lineup">LINEUP</a>
+                <a href="#tickets">TICKETS</a>
+                <a href="#map">MAP</a>
+                <a href="#volunteer">VOLUNTEER</a>
+            </div>
+            
+            <div class="footer-social">
+                <a href="#" class="social-link">IG</a>
+                <a href="#" class="social-link">TK</a>
+                <a href="#" class="social-link">YT</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 URBAN DECAY FESTIVAL. ALL RIGHTS RESERVED.</p>
+            <p class="disclaimer">THIS SITE WAS DESIGNED TO BREAK THE RULES.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="js/main.js"></script>
+</body>
+</html>

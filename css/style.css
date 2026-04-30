@@ -1,0 +1,1126 @@
+/* ==========================================================================
+   URBAN DECAY - ACID BRUTALISM DESIGN SYSTEM
+   A deliberately chaotic but functional stylesheet
+   ========================================================================== */
+
+/* ==================== CSS VARIABLES (Theme Control) ==================== */
+:root {
+    /* Acid Color Palette */
+    --acid-pink: #FF00FF;
+    --acid-green: #39FF14;
+    --pitch-black: #000000;
+    --pure-white: #FFFFFF;
+    
+    /* Typography */
+    --font-display: 'Anton', sans-serif;
+    --font-body: 'Syne', sans-serif;
+    
+    /* Borders */
+    --border-thick: 4px solid;
+    --border-thin: 2px solid;
+    
+    /* Spacing */
+    --section-padding: 80px 20px;
+    
+    /* Z-Index Layers */
+    --z-base: 1;
+    --z-elevated: 100;
+    --z-floating: 1000;
+    --z-cursor: 9999;
+    --z-modal: 10000;
+    
+    /* Transitions */
+    --transition-instant: 0s;
+    --transition-fast: 0.1s;
+    --transition-normal: 0.3s;
+}
+
+/* ==================== SAFE MODE OVERRIDES ==================== */
+body[data-safe-mode="true"] {
+    --acid-pink: #808080;
+    --acid-green: #C0C0C0;
+    cursor: auto !important;
+}
+
+body[data-safe-mode="true"] .custom-cursor,
+body[data-safe-mode="true"] #sprayCanvas,
+body[data-safe-mode="true"] .marquee-container,
+body[data-safe-mode="true"] .floating-element,
+body[data-safe-mode="true"] .glitch-btn::before,
+body[data-safe-mode="true"] .glitch-btn::after {
+    display: none !important;
+}
+
+body[data-safe-mode="true"] .artist-image {
+    transform: none !important;
+    clip-path: none !important;
+}
+
+body[data-safe-mode="true"] .ticket-btn,
+body[data-safe-mode="true"] .submit-btn {
+    animation: none !important;
+}
+
+/* ==================== RESET & BASE ==================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--pitch-black);
+    color: var(--pure-white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Custom cursor by default */
+    cursor: none;
+}
+
+/* Desktop only - custom cursor */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+}
+
+/* Touch devices - no custom cursor */
+@media (pointer: coarse) {
+    body {
+        cursor: auto;
+    }
+    
+    .custom-cursor,
+    #sprayCanvas {
+        display: none !important;
+    }
+}
+
+/* ==================== SAFE MODE TOGGLE ==================== */
+.safe-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: var(--z-cursor);
+    background: var(--pitch-black);
+    border: var(--border-thick) var(--acid-pink);
+    padding: 10px 20px;
+}
+
+.safe-mode-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--pure-white);
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: -1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+}
+
+.safe-mode-toggle .toggle-switch {
+    width: 40px;
+    height: 20px;
+    background: var(--acid-pink);
+    border: var(--border-thin) var(--pure-white);
+    position: relative;
+    transition: background var(--transition-fast);
+}
+
+.safe-mode-toggle .toggle-switch::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: var(--pure-white);
+    transition: transform var(--transition-fast);
+}
+
+body[data-safe-mode="true"] .safe-mode-toggle .toggle-switch {
+    background: var(--pure-white);
+}
+
+body[data-safe-mode="true"] .safe-mode-toggle .toggle-switch::before {
+    transform: translateX(20px);
+}
+
+body[data-safe-mode="true"] .safe-mode-toggle .toggle-text {
+    color: var(--acid-green);
+}
+
+/* ==================== SPRAY CAN CURSOR ==================== */
+.custom-cursor {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: opacity var(--transition-fast);
+}
+
+.custom-cursor svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px var(--acid-pink));
+}
+
+#sprayCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: calc(var(--z-cursor) - 1);
+}
+
+/* ==================== MARQUEE CONTAINER ==================== */
+.marquee-container {
+    background: var(--acid-green);
+    color: var(--pitch-black);
+    padding: 15px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: var(--border-thick) var(--pitch-black);
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee-scroll 20s linear infinite;
+}
+
+.marquee-content span {
+    padding-right: 50px;
+}
+
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            var(--pitch-black),
+            var(--pitch-black) 50px,
+            #0a0a0a 50px,
+            #0a0a0a 100px
+        );
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: var(--z-base);
+    text-align: center;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 20vw, 300px);
+    line-height: 0.8;
+    letter-spacing: -10px;
+    text-transform: uppercase;
+    color: var(--pure-white);
+    text-shadow: 
+        4px 4px 0 var(--acid-pink),
+        -4px -4px 0 var(--acid-green);
+    position: relative;
+}
+
+.title-line {
+    display: block;
+    position: relative;
+}
+
+.title-line.line-2 {
+    margin-left: -30px;
+    color: var(--acid-pink);
+    text-shadow: 
+        4px 4px 0 var(--acid-green),
+        -4px -4px 0 var(--pure-white);
+}
+
+.title-line.line-3 {
+    font-size: 0.5em;
+    margin-left: 100px;
+    color: var(--acid-green);
+}
+
+/* Floating Elements */
+.floating-element {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(0 0 20px var(--acid-pink));
+}
+
+.guitar-float {
+    width: 150px;
+    height: 300px;
+    top: 20%;
+    left: 10%;
+    animation: float-levitate 6s ease-in-out infinite;
+}
+
+.spray-float {
+    width: 80px;
+    height: 120px;
+    bottom: 20%;
+    right: 15%;
+    animation: float-levitate 8s ease-in-out infinite reverse;
+}
+
+@keyframes float-levitate {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-40px) rotate(3deg);
+    }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--acid-green);
+}
+
+.scroll-arrow {
+    font-size: 40px;
+    animation: bounce-arrow 2s ease-in-out infinite;
+    color: var(--acid-pink);
+}
+
+@keyframes bounce-arrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+/* ==================== SECTION TITLES ==================== */
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 10vw, 120px);
+    line-height: 0.8;
+    letter-spacing: -5px;
+    text-transform: uppercase;
+    color: var(--pure-white);
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 
+        3px 3px 0 var(--acid-pink),
+        -3px -3px 0 var(--acid-green);
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(14px, 3vw, 20px);
+    text-align: center;
+    color: var(--acid-green);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 60px;
+}
+
+/* ==================== LINEUP SECTION ==================== */
+.lineup-section {
+    padding: var(--section-padding);
+    background: var(--pitch-black);
+    position: relative;
+}
+
+.lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    /* Intentionally irregular */
+    padding: 20px;
+}
+
+.artist-card {
+    position: relative;
+    text-align: center;
+}
+
+.artist-card.headliner .artist-name {
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.artist-card.supporting .artist-name {
+    font-size: clamp(22px, 4vw, 32px);
+}
+
+.artist-image-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* Masking Tape Effect */
+.masking-tape {
+    position: absolute;
+    width: 120px;
+    height: 35px;
+    background: var(--pure-white);
+    opacity: 0.9;
+    z-index: 10;
+    transform: rotate(-5deg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.tape-1 { top: -15px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.tape-2 { top: -15px; left: 50%; transform: translateX(-50%) rotate(5deg); }
+.tape-3 { top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+.tape-4 { top: -15px; left: 50%; transform: translateX(-50%) rotate(4deg); }
+.tape-5 { top: -15px; left: 50%; transform: translateX(-50%) rotate(-6deg); }
+.tape-6 { top: -15px; left: 50%; transform: translateX(-50%) rotate(3deg); }
+.tape-7 { top: -15px; left: 50%; transform: translateX(-50%) rotate(-4deg); }
+.tape-8 { top: -15px; left: 50%; transform: translateX(-50%) rotate(7deg); }
+
+/* Newspaper Clipping Effect */
+.artist-image {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: var(--border-thick) var(--pure-white);
+    /* Jagged clip-path for torn paper effect */
+    clip-path: polygon(
+        0% 0%, 100% 0%, 100% 95%, 95% 100%, 
+        90% 97%, 85% 100%, 80% 96%, 75% 100%, 
+        70% 97%, 65% 100%, 60% 96%, 55% 100%, 
+        50% 97%, 45% 100%, 40% 96%, 35% 100%, 
+        30% 97%, 25% 100%, 20% 96%, 15% 100%, 
+        10% 97%, 5% 100%, 0% 96%
+    );
+    filter: grayscale(100%) contrast(150%);
+    transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.artist-image:hover {
+    filter: grayscale(0%) contrast(120%);
+}
+
+/* Placeholder face for demo */
+.placeholder-face {
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 40%, var(--face-color) 0%, transparent 20%),
+        radial-gradient(circle at 70% 40%, var(--face-color) 0%, transparent 20%),
+        linear-gradient(to bottom, transparent 60%, var(--face-color) 60%, var(--face-color) 65%, transparent 65%);
+    opacity: 0.3;
+}
+
+.artist-name {
+    font-family: var(--font-display);
+    color: var(--pure-white);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    line-height: 1;
+    /* Chaotic hover - image follows cursor */
+    transition: color var(--transition-fast);
+}
+
+.artist-name:hover {
+    color: var(--acid-pink);
+}
+
+.artist-genre {
+    font-size: 14px;
+    color: var(--acid-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Artist image follows cursor on hover */
+.artist-card.hover-active .artist-image {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    z-index: var(--z-modal);
+    pointer-events: none;
+}
+
+/* ==================== TICKETS SECTION ==================== */
+.tickets-section {
+    padding: var(--section-padding);
+    background: 
+        linear-gradient(
+            135deg,
+            var(--pitch-black) 0%,
+            #0a0a0a 50%,
+            var(--pitch-black) 100%
+        );
+}
+
+.tickets-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: var(--border-thick) var(--acid-pink);
+}
+
+.ticket-column {
+    padding: 60px 40px;
+    text-align: center;
+    border: var(--border-thick) var(--pitch-black);
+    transition: background var(--transition-instant), color var(--transition-instant);
+}
+
+.ticket-column.general-admission {
+    background: var(--acid-pink);
+    color: var(--pitch-black);
+}
+
+.ticket-column.vip {
+    background: var(--acid-green);
+    color: var(--pitch-black);
+}
+
+.ticket-column:hover {
+    /* Jarring instant invert - no transition */
+    background: var(--pitch-black) !important;
+}
+
+.ticket-column.general-admission:hover {
+    color: var(--acid-pink) !important;
+}
+
+.ticket-column.vip:hover {
+    color: var(--acid-green) !important;
+}
+
+.ticket-column:hover .ticket-btn {
+    background: var(--acid-pink);
+    color: var(--pitch-black);
+}
+
+.ticket-column.vip:hover .ticket-btn {
+    background: var(--acid-green);
+}
+
+.ticket-type {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 5vw, 36px);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.ticket-price {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 10vw, 80px);
+    line-height: 1;
+    letter-spacing: -5px;
+    margin-bottom: 40px;
+}
+
+.ticket-perks {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 40px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ticket-perks li {
+    padding: 10px 0;
+    border-bottom: 2px solid var(--pitch-black);
+}
+
+/* Glitch Ticket Button */
+.glitch-btn {
+    position: relative;
+    width: 100%;
+    padding: 25px 40px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: var(--border-thick) var(--pitch-black);
+    background: var(--pitch-black);
+    color: var(--pure-white);
+    cursor: pointer;
+    overflow: hidden;
+    transition: background var(--transition-instant), color var(--transition-instant);
+}
+
+.glitch-btn::before,
+.glitch-btn::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+}
+
+.glitch-btn::before {
+    color: #ff0000;
+    animation: glitch-anim-1 5s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    transform: translate(-3px, -2px);
+}
+
+.glitch-btn::after {
+    color: #00ffff;
+    animation: glitch-anim-2 5s infinite;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    transform: translate(3px, 2px);
+}
+
+@keyframes glitch-anim-1 {
+    0%, 90%, 100% {
+        transform: translate(-3px, -2px);
+    }
+    91% {
+        transform: translate(5px, 5px);
+    }
+    92% {
+        transform: translate(-5px, -5px);
+    }
+    93% {
+        transform: translate(5px, -5px);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0%, 90%, 100% {
+        transform: translate(3px, 2px);
+    }
+    91% {
+        transform: translate(-5px, 5px);
+    }
+    92% {
+        transform: translate(5px, -5px);
+    }
+    93% {
+        transform: translate(-5px, -5px);
+    }
+}
+
+/* ==================== STICKY CTA ==================== */
+.sticky-cta {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: var(--z-floating);
+    display: none;
+}
+
+.sticky-cta a {
+    display: block;
+    background: var(--acid-pink);
+    color: var(--pitch-black);
+    font-family: var(--font-display);
+    font-size: 18px;
+    text-transform: uppercase;
+    padding: 20px 30px;
+    border: var(--border-thick) var(--pitch-black);
+    text-decoration: none;
+    letter-spacing: -1px;
+    animation: pulse-cta 2s ease-in-out infinite;
+}
+
+@keyframes pulse-cta {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Show on mobile */
+@media (max-width: 768px) {
+    .sticky-cta {
+        display: block;
+    }
+}
+
+/* ==================== MAP SECTION ==================== */
+.map-section {
+    padding: var(--section-padding);
+    background: var(--pitch-black);
+}
+
+.map-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    border: var(--border-thick) var(--acid-green);
+}
+
+.city-map {
+    width: 100%;
+    height: auto;
+    background: #0a0a0a;
+}
+
+.street-path {
+    fill: #1a1a1a;
+    stroke: var(--acid-pink);
+    stroke-width: 2;
+}
+
+.zone-path {
+    transition: fill var(--transition-fast), stroke var(--transition-fast);
+    cursor: pointer;
+}
+
+.map-zone:hover .zone-path {
+    fill: var(--pure-white) !important;
+    stroke: var(--acid-pink);
+    stroke-width: 6;
+}
+
+/* Map Tooltip */
+.map-tooltip {
+    position: absolute;
+    background: var(--acid-pink);
+    color: var(--pitch-black);
+    padding: 15px 20px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: var(--border-thick) var(--pitch-black);
+    /* Jagged border using clip-path */
+    clip-path: polygon(
+        0% 0%, 100% 0%, 100% 80%, 95% 90%, 
+        90% 85%, 85% 90%, 80% 85%, 75% 90%, 
+        70% 85%, 65% 90%, 60% 85%, 55% 90%, 
+        50% 85%, 45% 90%, 40% 85%, 35% 90%, 
+        30% 85%, 25% 90%, 20% 85%, 15% 90%, 
+        10% 85%, 5% 90%, 0% 85%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    z-index: var(--z-elevated);
+    max-width: 250px;
+    line-height: 1.4;
+}
+
+.map-tooltip.visible {
+    opacity: 1;
+}
+
+/* ==================== VOLUNTEER SECTION ==================== */
+.volunteer-section {
+    padding: var(--section-padding);
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            var(--pitch-black),
+            var(--pitch-black) 30px,
+            #0a0a0a 30px,
+            #0a0a0a 60px
+        );
+}
+
+.volunteer-form {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-family: var(--font-display);
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--acid-green);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    background: transparent;
+    border: var(--border-thick) var(--acid-pink);
+    color: var(--pure-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    padding: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--acid-green);
+    background: rgba(57, 255, 20, 0.05);
+}
+
+.form-group select option {
+    background: var(--pitch-black);
+    color: var(--pure-white);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Custom Checkbox */
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: var(--border-thick) var(--acid-pink);
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background: var(--acid-green);
+}
+
+.custom-checkbox input:checked ~ .checkmark::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    width: 8px;
+    height: 15px;
+    border: solid var(--pitch-black);
+    border-width: 0 4px 4px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-text {
+    font-family: var(--font-body);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--pure-white);
+}
+
+/* Submit Button */
+.submit-btn {
+    margin-top: 20px;
+    padding: 30px 40px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: var(--acid-green);
+    color: var(--pitch-black);
+    border: var(--border-thick) var(--pitch-black);
+    cursor: pointer;
+    transition: background var(--transition-instant), color var(--transition-instant);
+}
+
+.submit-btn:hover {
+    background: var(--pitch-black);
+    color: var(--acid-green);
+}
+
+/* ==================== FOOTER ==================== */
+.site-footer {
+    padding: 60px 20px 40px;
+    background: var(--pitch-black);
+    border-top: var(--border-thick) var(--acid-pink);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--acid-pink);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--acid-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--pure-white);
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--acid-pink);
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--acid-pink);
+    color: var(--pitch-black);
+    font-family: var(--font-display);
+    font-size: 16px;
+    text-decoration: none;
+    border: var(--border-thick) var(--pitch-black);
+    transition: background var(--transition-instant), color var(--transition-instant);
+}
+
+.social-link:hover {
+    background: var(--pitch-black);
+    color: var(--acid-pink);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 40px;
+    border-top: var(--border-thin) rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-bottom .disclaimer {
+    color: var(--acid-green);
+    font-weight: 700;
+}
+
+/* ==================== RESPONSIVE BEHAVIOR ==================== */
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 60px 15px;
+    }
+    
+    /* Dial back overlapping on mobile */
+    .hero-title {
+        letter-spacing: -5px;
+    }
+    
+    .title-line.line-2 {
+        margin-left: 0;
+    }
+    
+    .title-line.line-3 {
+        margin-left: 0;
+    }
+    
+    /* Reduce floating elements */
+    .floating-element {
+        opacity: 0.5;
+    }
+    
+    /* Stack footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links {
+        justify-content: center;
+    }
+    
+    /* Adjust lineup grid */
+    .lineup-grid {
+        gap: 40px 20px;
+    }
+    
+    /* Smaller ticket columns */
+    .ticket-column {
+        padding: 40px 20px;
+    }
+    
+    /* Map adjustments */
+    .map-tooltip {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 60px;
+        letter-spacing: -3px;
+    }
+    
+    .section-title {
+        font-size: 40px;
+        letter-spacing: -2px;
+    }
+    
+    .safe-mode-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 8px 15px;
+    }
+    
+    .safe-mode-toggle button {
+        font-size: 12px;
+    }
+    
+    .marquee-container {
+        font-size: 18px;
+        padding: 10px 0;
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .safe-mode-toggle,
+    .custom-cursor,
+    #sprayCanvas,
+    .marquee-container,
+    .floating-element,
+    .sticky-cta {
+        display: none !important;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .marquee-container {
+        animation: none;
+    }
+}
